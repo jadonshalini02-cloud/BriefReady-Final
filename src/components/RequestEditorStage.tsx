@@ -200,6 +200,9 @@ export function RequestEditorStage({
             <p className="text-xs text-blue-800">
               Classifying confirmed requirements, unclear assumptions, missing scope items, and tailored clarification questions.
             </p>
+            <p className="mt-1 text-xs text-blue-700">
+              This usually takes 15 to 40 seconds. Please keep this tab open while the analysis runs.
+            </p>
           </div>
         </div>
       )}
