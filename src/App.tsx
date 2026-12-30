@@ -591,7 +591,7 @@ export default function App() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col bg-[#f8fafc]">
+      <div className="app-bg flex min-w-0 flex-1 flex-col">
         {/* Top Header */}
         <header className="sticky top-0 z-20 flex h-15 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5">

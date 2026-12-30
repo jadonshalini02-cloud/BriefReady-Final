@@ -1,24 +1,49 @@
-<<<<<<< HEAD
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# BriefReady
 
-# Run and deploy your AI Studio app
+BriefReady turns a vague project request into a structured brief. It separates confirmed requirements from unclear wording and missing decisions, quotes the source for each point, and suggests questions to send to the client. Analysis is done by the Gemini API on the server.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/39f527e3-4f80-4e4c-a0f6-27a915ea2589
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
+Prerequisites: Node.js 22 or newer.
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Create a file named `.env` in the project root (not `.env.local`; the server loads `.env`):
+   `GEMINI_API_KEY=your_key_here`
+3. Start the dev server:
    `npm run dev`
-=======
-# BriefReady-Final
->>>>>>> bb00886cf22f4c13cd78d9bb048c0e9fad4742a1
+4. Open http://localhost:3000
+
+## Production build
+
+```
+npm run build
+npm start
+```
+
+`npm start` serves the built app and the API on `PORT` (default 3000).
+
+## Deploy (Render)
+
+1. Push this repo to GitHub.
+2. On Render, create a new **Web Service** from the repo.
+3. Build command: `npm install && npm run build`
+4. Start command: `npm start`
+5. Add the environment variable `GEMINI_API_KEY` in the Render dashboard.
+6. Deploy, then open the Render URL and test the sample request.
+
+Never commit `.env` or put the API key in frontend code. The key is read only on the server.
+
+## Scripts
+
+- `npm run dev` runs the server with Vite middleware (development).
+- `npm run build` builds the frontend into `dist/`.
+- `npm start` runs the production server.
+- `npm run lint` runs the TypeScript type check.
+
+## Structure
+
+- `server.ts`: Express server and API routes (`/api/analyze`, `/api/reanalyze`, `/api/questions/regenerate`, `/api/brief/generate`).
+- `server/gemini.ts`: Gemini calls, model fallback and error mapping.
+- `server/schemas.ts`: Zod validation for requests and AI output.
+- `src/`: React frontend.

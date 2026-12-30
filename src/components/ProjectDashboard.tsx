@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { BriefProject, ProjectStatus } from '../types/project';
 import { SAMPLE_REQUEST_PRESETS, SamplePreset } from '../data/sampleRequests';
+import { CountUp } from './CountUp';
 
 interface ProjectDashboardProps {
   projects: BriefProject[];
@@ -221,7 +222,7 @@ export function ProjectDashboard({
           <button
             type="button"
             onClick={() => setStatusFilter('All')}
-            className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
+            className={`reveal lift group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
               statusFilter === 'All' && projects.length > 0
                 ? 'border-blue-300 ring-2 ring-blue-500/10'
                 : 'border-slate-200/90'
@@ -237,7 +238,7 @@ export function ProjectDashboard({
             </div>
             <div className="mt-3">
               <p className="font-display text-3xl font-bold tracking-tight tabular-nums text-slate-950">
-                {counts.total}
+                <CountUp value={counts.total} />
               </p>
               <p className="mt-1 text-xs text-slate-500">All saved workspaces</p>
             </div>
@@ -246,7 +247,7 @@ export function ProjectDashboard({
           <button
             type="button"
             onClick={() => setStatusFilter((curr) => (curr === 'Draft' ? 'All' : 'Draft'))}
-            className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
+            className={`reveal lift group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
               statusFilter === 'Draft'
                 ? 'border-violet-300 ring-2 ring-violet-500/10'
                 : 'border-slate-200/90'
@@ -262,7 +263,7 @@ export function ProjectDashboard({
             </div>
             <div className="mt-3">
               <p className="font-display text-3xl font-bold tracking-tight tabular-nums text-slate-950">
-                {counts.draft}
+                <CountUp value={counts.draft} />
               </p>
               <p className="mt-1 text-xs text-slate-500">Request capture stage</p>
             </div>
@@ -275,7 +276,7 @@ export function ProjectDashboard({
                 curr === 'Awaiting Clarification' ? 'All' : 'Awaiting Clarification'
               )
             }
-            className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
+            className={`reveal lift group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
               statusFilter === 'Awaiting Clarification'
                 ? 'border-amber-300 ring-2 ring-amber-500/15'
                 : 'border-slate-200/90'
@@ -291,7 +292,7 @@ export function ProjectDashboard({
             </div>
             <div className="mt-3">
               <p className="font-display text-3xl font-bold tracking-tight tabular-nums text-slate-950">
-                {counts.awaiting}
+                <CountUp value={counts.awaiting} />
               </p>
               <p className="mt-1 text-xs text-slate-500">Open client questions</p>
             </div>
@@ -302,7 +303,7 @@ export function ProjectDashboard({
             onClick={() =>
               setStatusFilter((curr) => (curr === 'Completed' ? 'All' : 'Completed'))
             }
-            className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
+            className={`reveal lift group flex flex-col justify-between rounded-2xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] ${
               statusFilter === 'Completed'
                 ? 'border-emerald-300 ring-2 ring-emerald-500/15'
                 : 'border-slate-200/90'
@@ -318,7 +319,7 @@ export function ProjectDashboard({
             </div>
             <div className="mt-3">
               <p className="font-display text-3xl font-bold tracking-tight tabular-nums text-slate-950">
-                {counts.completed}
+                <CountUp value={counts.completed} />
               </p>
               <p className="mt-1 text-xs text-slate-500">
                 {counts.completed > 0

@@ -149,7 +149,7 @@ export function mapGeminiError(err: unknown): {
   if (anyErr?.code === 'API_KEY_MISSING') {
     return {
       status: 503,
-      error: 'Gemini API key is missing on the server. Configure GEMINI_API_KEY in Settings > Secrets.',
+      error: 'Gemini API key is missing on the server. Set the GEMINI_API_KEY environment variable on the server.',
       code: 'API_KEY_MISSING',
       retryable: false,
     };
@@ -158,7 +158,7 @@ export function mapGeminiError(err: unknown): {
   if (msg.includes('API_KEY_INVALID') || msg.includes('PERMISSION_DENIED') || anyErr?.status === 403) {
     return {
       status: 403,
-      error: 'Gemini API key was rejected. Verify GEMINI_API_KEY in Settings > Secrets.',
+      error: 'Gemini API key was rejected. Check that the GEMINI_API_KEY environment variable is valid.',
       code: 'API_KEY_INVALID',
       retryable: false,
     };
